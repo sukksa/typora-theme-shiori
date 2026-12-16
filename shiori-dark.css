@@ -1,0 +1,361 @@
+:root {
+    --shiori-ja: "Source Han Serif", "源ノ明朝", "Source Han Serif JP",
+                 "Noto Serif CJK JP", "Yu Mincho", "Hiragino Mincho ProN",
+                 "Source Han Serif SC", "SimSun", serif;
+    --shiori-sc: "Source Han Serif SC", "思源宋体", "Noto Serif CJK SC",
+                 "Songti SC", "SimSun", var(--shiori-ja);
+    --shiori-tc: "Source Han Serif TC", "思源宋體", "Noto Serif CJK TC",
+                 "Songti TC", "PMingLiU", var(--shiori-ja);
+    --shiori-code-fallback: "Cascadia Mono", Consolas, Menlo,
+                            "Noto Sans CJK JP", "Source Han Sans", "Source Han Code JP", monospace;
+    --monospace: "Shiori Code Latin", var(--shiori-code-fallback);
+    --shiori-measure: clamp(32em, 56vw, 42em);
+    --shiori-gutter: clamp(1em, 5vw, 3em);
+    --shiori-leading: 1.64;
+    --shiori-ink: #211e1a;
+    --shiori-note: #665f55;
+    --shiori-rule: #d5cdbf;
+    --shiori-wash: #f1ede4;
+    --shiori-mark: #f4d7bb;
+
+    color-scheme: light;
+    --bg-color: #fbf9f2;
+    --text-color: #302c27;
+    --primary-color: #993e30;
+    --primary-btn-border-color: var(--primary-color);
+    --primary-btn-text-color: white;
+    --window-bg-color: var(--bg-color);
+    --side-bar-bg-color: #f3efe6;
+    --control-text-color: var(--shiori-note);
+    --control-text-hover-color: var(--shiori-ink);
+    --active-file-bg-color: #ecdfd3;
+    --active-file-text-color: var(--shiori-ink);
+    --active-file-border-color: var(--primary-color);
+    --item-hover-bg-color: #ebe5db;
+    --item-hover-text-color: var(--shiori-ink);
+    --select-text-bg-color: #d5e1dc;
+    --select-text-font-color: var(--shiori-ink);
+    --search-select-bg-color: var(--primary-color);
+    --search-select-text-color: white;
+    --table-border-color: var(--shiori-rule);
+    --md-char-color: #8c8275;
+    --heading-char-color: var(--md-char-color);
+    --meta-content-color: var(--shiori-note);
+    --focus-ring-color: var(--primary-color);
+}
+
+@font-face {
+    font-family: "Shiori Code Latin";
+    src: local("SourceHanCodeJP-Regular"), local("Source Han Code JP Regular");
+    font-weight: 400;
+    unicode-range: U+0020-007E;
+}
+@font-face {
+    font-family: "Shiori Code Latin";
+    src: local("SourceHanCodeJP-Bold"), local("Source Han Code JP Bold");
+    font-weight: 700;
+    unicode-range: U+0020-007E;
+}
+
+@media screen {
+    body.typora-export {
+        --monospace: "Shiori Code Latin", "Source Han Code JP", var(--shiori-code-fallback);
+    }
+}
+
+html, body {
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+#write {
+    box-sizing: border-box;
+    max-width: calc(var(--shiori-measure) + 2 * var(--shiori-gutter));
+    margin: 0 auto;
+    padding: 3.6em var(--shiori-gutter) 6em;
+    font: 400 18px/var(--shiori-leading) var(--shiori-ja);
+    font-feature-settings: "locl" 0;
+    letter-spacing: normal;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+    caret-color: var(--primary-color);
+}
+
+#write [lang] { font-feature-settings: normal; }
+#write [lang|="zh" i] { font-family: var(--shiori-sc); }
+#write :is([lang|="zh-Hant" i], [lang|="zh-TW" i], [lang|="zh-HK" i], [lang|="zh-MO" i]) {
+    font-family: var(--shiori-tc);
+}
+#write [lang|="ja" i] { font-family: var(--shiori-ja); }
+
+#write p { margin: .75em 0; }
+#write > p, #write blockquote p { text-wrap: pretty; }
+#write p, #write.first-line-indent p { text-indent: 0; }
+#write.first-line-indent li { margin-left: 0; }
+#write > p { text-align: justify; }
+
+#write :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1.65em 0 .55em;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--shiori-ink);
+    break-after: avoid;
+    text-wrap: balance;
+}
+#write h1 {
+    margin: 2.4em 0 1.35em;
+    padding-bottom: .72em;
+    font-size: 1.72em;
+    text-align: center;
+    letter-spacing: .16em;
+    background: linear-gradient(var(--primary-color), var(--primary-color))
+                center bottom / 1.65em 2px no-repeat;
+}
+#write h2 { font-size: 1.28em; letter-spacing: .06em; }
+#write h3 { font-size: 1.1em; letter-spacing: .04em; }
+#write h4 { font-size: 1em; }
+#write h5 { font-size: .95em; color: var(--primary-color); }
+#write h6 { font-size: .9em; color: var(--shiori-note); }
+#write > :first-child { margin-top: 0; }
+#write :is(strong, b) { font-weight: 600; color: var(--shiori-ink); }
+
+#write blockquote:not(.md-alert) {
+    margin: 1em 0;
+    padding: .6em 2em;
+    border: 0;
+    background-color: var(--shiori-wash);
+    color: var(--text-color);
+    text-align: justify;
+}
+#write blockquote:not(.md-alert) > :first-child { margin-top: 0; }
+#write blockquote:not(.md-alert) > :last-child { margin-bottom: 0; }
+#write blockquote blockquote:not(.md-alert) { margin: .6em 0 .6em 1em; padding: 0; }
+#write ruby { ruby-position: over; }
+#write rt {
+    font-size: .55em;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: normal;
+    color: var(--shiori-note);
+}
+#write a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+}
+#write mark {
+    color: inherit;
+    background: linear-gradient(transparent 63%, var(--shiori-mark) 63%);
+}
+#write del { color: var(--shiori-note); }
+#write hr {
+    width: 4em;
+    margin: 2.25em auto;
+    border: 0;
+    border-top: 1px solid var(--primary-color);
+}
+
+#write :is(ul, ol) { margin: .8em 0; padding-left: 1.6em; }
+#write li :is(ul, ol, p) { margin: .12em 0; }
+#write li::marker { color: var(--primary-color); }
+#write :is(.md-task-list-item, .task-list-item) {
+    list-style: none;
+    position: relative;
+    padding-left: 0;
+}
+#write :is(.md-task-list-item, .task-list-item) > input[type="checkbox"] {
+    position: absolute;
+    font: inherit;
+    margin: 0;
+    width: .85em;
+    height: .85em;
+    left: -1.35em;
+    top: calc(var(--shiori-leading) * .5em);
+    top: .5lh;
+    transform: translateY(calc(-50% + .08em));
+    accent-color: var(--primary-color);
+}
+#write :is(.md-task-list-item, .task-list-item) > input + p { margin-top: 0; }
+
+#write table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .93em;
+    line-height: 1.7;
+    border-block: 1px solid var(--shiori-note);
+}
+#write > table { margin: 1em 0; }
+#write :is(th, td) {
+    padding: .4em .65em;
+    border: 0;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+#write th { font-weight: 600; border-bottom: 1px solid var(--shiori-note); }
+#write th:not([align]):not([style*="text-align"]) { text-align: left; }
+#write tbody tr + tr { border-top: 1px solid var(--shiori-rule); }
+
+#write :is(code, kbd, tt, pre, .md-fences, .md-meta-block), .CodeMirror {
+    font-family: var(--monospace);
+    font-variant-ligatures: none;
+    text-autospace: no-autospace;
+    line-break: auto;
+}
+#write :is(code, kbd, tt) {
+    padding: .08em .25em;
+    font-size: .88em;
+    background: var(--shiori-wash);
+}
+#write .md-fences:not(.md-fences-advanced), #write .md-meta-block {
+    padding: .8em 1em;
+    font-size: .88em;
+    line-height: 1.6;
+    background: var(--shiori-wash);
+}
+#write pre code { padding: 0; font-size: inherit; background: none; }
+#write sup.md-footnote {
+    padding: 0 .15em;
+    font-size: .7em;
+    line-height: 0;
+    color: var(--primary-color);
+    background: transparent;
+}
+#write sup.md-footnote a { text-decoration: none; }
+#write :is(.footnotes, .footnotes-area) {
+    margin-top: 2.2em;
+    padding-top: .7em;
+    border-top: 1px solid var(--shiori-rule);
+    font-size: .86em;
+    color: var(--shiori-note);
+    opacity: 1;
+}
+#write .footnote-line { font-size: inherit; }
+
+@media screen and (max-width: 600px) {
+    #write { padding-top: 2em; }
+    #write > p { text-align: start; }
+    #write blockquote:not(.md-alert) { padding-inline: 1em; text-align: start; }
+    #write blockquote p { text-wrap: balance; }
+    #write :is(th, td) { padding: .4em .3em; }
+}
+
+@media print {
+    :root { --bg-color: white; --text-color: #211e1a; }
+    #write { padding: 0; max-width: 32em; font-size: 12pt; }
+    #write blockquote:not(.md-alert) { padding-block: 0; background: transparent; }
+    #write rt { font-size: .5em; }
+    #write p { orphans: 2; widows: 2; }
+    #write tr { break-inside: avoid; }
+}
+
+@media screen {
+    :root {
+        color-scheme: dark;
+        --mermaid-theme: night;
+        --bg-color: #201f1e;
+        --text-color: #ded8cd;
+        --shiori-ink: #f2ebdf;
+        --shiori-note: #b9b1a5;
+        --shiori-rule: #514d47;
+        --shiori-wash: #2d2b29;
+        --shiori-mark: #784d30;
+        --primary-color: #ef9a82;
+
+        --side-bar-bg-color: #1b1a19;
+        --active-file-bg-color: #40302b;
+        --item-hover-bg-color: #322f2c;
+        --primary-btn-text-color: #231916;
+        --select-text-bg-color: #385451;
+        --select-text-font-color: #fff9ef;
+        --search-select-text-color: #231916;
+        --md-char-color: #a59c90;
+        --blur-text-color: #8f887f;
+        --border-color: var(--shiori-rule);
+        --panel-border-color: var(--shiori-rule);
+        --window-border: 1px solid var(--shiori-rule);
+        --rawblock-edit-panel-bd: var(--shiori-wash);
+        --active-toggle-btn-color: var(--primary-color);
+    }
+
+    #write [lang="mermaid"] .flowchart-link {
+        stroke: var(--shiori-note);
+    }
+    #write [lang="mermaid"] marker.flowchart {
+        fill: var(--shiori-note);
+        stroke: var(--shiori-note);
+    }
+    #write [lang="mermaid"] .node.default > .label-container {
+        fill: var(--shiori-wash);
+        stroke: var(--primary-color);
+    }
+    #write [lang="mermaid"] .node.default .label :is(.nodeLabel, p, text) {
+        color: var(--shiori-ink);
+        fill: var(--shiori-ink);
+    }
+
+    .md-meta, .md-rawblock-control, .md-blockmeta, .md-comment {
+        color: var(--shiori-note);
+    }
+    .popover, .dropdown-menu, .code-tooltip, .md-hover-tip,
+    .md-table-edit, .md-rawblock-tooltip, .md-rawblock-on-edit > .md-rawblock-dialog {
+        background-color: var(--shiori-wash);
+        border-color: var(--shiori-rule);
+        color: var(--text-color);
+    }
+    .dropdown-menu > li > a, .code-tooltip-content, .md-table-edit button {
+        color: var(--text-color);
+    }
+    .dropdown-menu > li > a:is(:hover, :focus) {
+        background-color: var(--active-file-bg-color);
+        color: var(--shiori-ink);
+    }
+    .form-control, .code-tooltip input {
+        background-color: var(--bg-color);
+        border-color: var(--shiori-rule);
+        color: var(--text-color);
+    }
+
+    .CodeMirror, #typora-source {
+        color: var(--text-color);
+        background-color: var(--bg-color);
+    }
+    #write .md-fences .CodeMirror, #write .md-meta-block .CodeMirror {
+        background-color: var(--shiori-wash);
+    }
+    .CodeMirror .CodeMirror-gutters {
+        background: transparent;
+        border-color: var(--shiori-rule);
+    }
+    .CodeMirror .CodeMirror-linenumber { color: var(--md-char-color); }
+    .CodeMirror div.CodeMirror-cursor { border-left-color: var(--primary-color); }
+    .CodeMirror .CodeMirror-selected,
+    .CodeMirror-focused .CodeMirror-selected { background: var(--select-text-bg-color); }
+    .CodeMirror .CodeMirror-activeline-background { background: #ffffff09; }
+
+    :is(#write, #typora-source, .CodeMirror) {
+        --shiori-jade: #aac9ad;
+        --shiori-blue: #9fc7dc;
+        --shiori-gold: #e6bf85;
+    }
+    :is(#write, #typora-source, .CodeMirror) :is(.cm-variable, .cm-operator, .cm-property, .cm-bracket) {
+        color: var(--text-color);
+    }
+    :is(#write, #typora-source, .CodeMirror) :is(.cm-keyword, .cm-tag, .cm-header, .cm-negative) {
+        color: var(--primary-color);
+    }
+    :is(#write, #typora-source, .CodeMirror) :is(.cm-string, .cm-string-2, .cm-quote, .cm-positive) {
+        color: var(--shiori-jade);
+    }
+    :is(#write, #typora-source, .CodeMirror) :is(.cm-number, .cm-atom, .cm-attribute, .cm-builtin, .cm-variable-3) {
+        color: var(--shiori-gold);
+    }
+    :is(#write, #typora-source, .CodeMirror) :is(.cm-def, .cm-link, .cm-code, .cm-variable-2, .cm-type, .cm-qualifier) {
+        color: var(--shiori-blue);
+    }
+    :is(#write, #typora-source, .CodeMirror) :is(.cm-comment, .cm-meta, .cm-hr) {
+        color: var(--shiori-note);
+    }
+    :is(#write, #typora-source, .CodeMirror) .cm-error { color: #ff9c94; }
+}

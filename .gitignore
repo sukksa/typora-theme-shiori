@@ -1,0 +1,17 @@
+# Fonts are installed locally and distributed by their authors.
+/font/
+*.otf
+*.ttf
+*.ttc
+*.otc
+
+# Local tooling and release artifacts
+node_modules/
+/dist/
+*.zip
+.DS_Store
+Thumbs.db
+docs/*
+qa/*
+src/*
+.gitattributes
