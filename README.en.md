@@ -4,10 +4,19 @@
 
 栞 (*shiori*) means “bookmark” in Japanese. Inspired by the page layouts of Japanese paperback essay collections, Shiori is a [Typora](https://typora.io/) theme for writing in Chinese and Japanese side by side. It comes in light and dark versions.
 
-| [Shiori](./shiori.css) | [Shiori Dark](./shiori-dark.css) |
-| :---: | :---: |
-| [![Headings, furigana, lists and a table in Shiori](./assets/preview-light.png)](./assets/preview-light.png) | [![The same typography sample in Shiori Dark](./assets/preview-dark.png)](./assets/preview-dark.png) |
-| [Light preview](./assets/code-light.png) | [Dark preview](./assets/code-dark.png) |
+## Theme previews
+
+### [Shiori · Light](./shiori.css)
+
+![Chinese and Japanese text, furigana, lists and a table in Shiori](./assets/preview-light.png)
+
+[View the light theme’s code sample](./assets/code-light.png)
+
+### [Shiori Dark](./shiori-dark.css)
+
+![Chinese and Japanese text, furigana, lists and a table in Shiori Dark](./assets/preview-dark.png)
+
+[View the dark theme’s code sample](./assets/code-dark.png)
 
 ## Installation
 
@@ -19,7 +28,7 @@ Open the [typography sample](./examples/typography.md) in Typora to preview the 
 
 ## Fonts
 
-Shiori uses [Source Han Serif](https://github.com/adobe-fonts/source-han-serif/releases) for body text and headings and [Noto Sans CJK JP](https://github.com/notofonts/noto-cjk/tree/main/Sans) for Chinese and Japanese characters in code blocks. If these fonts are unavailable, Typora falls back to system fonts.
+Shiori uses [Source Han Serif](https://github.com/adobe-fonts/source-han-serif) for body text and headings and [Noto Sans CJK JP](https://github.com/notofonts/noto-cjk) for Chinese and Japanese characters in code blocks. If these fonts are unavailable, Typora falls back to system fonts.
 
 ## Mixing Chinese and Japanese
 

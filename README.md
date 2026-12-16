@@ -4,12 +4,19 @@
 
 「栞」（しおり）在日语里是书签的意思。设计灵感来自日本文库本的随笔内页，为中日混排设计的 [Typora](https://typora.io/) 主题，提供亮色和暗色两版。
 
+## 主题预览
 
+### [Shiori · 亮色版](./shiori.css)
 
-| [Shiori](./shiori.css) | [Shiori Dark](./shiori-dark.css) |
-| :---: | :---: |
-| [![亮色版的标题、日文注音、列表与表格](./assets/preview-light.png)](./assets/preview-light.png) | [![同一份排版示例的暗色版](./assets/preview-dark.png)](./assets/preview-dark.png) |
-| [亮色预览](./assets/code-light.png) | [暗色预览](./assets/code-dark.png) |
+![Shiori 亮色版的中日混排、日文注音、列表与表格](./assets/preview-light.png)
+
+[查看亮色版代码预览](./assets/code-light.png)
+
+### [Shiori Dark · 暗色版](./shiori-dark.css)
+
+![Shiori Dark 暗色版的中日混排、日文注音、列表与表格](./assets/preview-dark.png)
+
+[查看暗色版代码预览](./assets/code-dark.png)
 
 ## 安装
 
@@ -21,7 +28,7 @@
 
 ## 字体
 
-字体正文以及标题主要选用  [思源宋体 Source Han Serif](https://github.com/adobe-fonts/source-han-serif/releases)，代码块使用 [Noto Sans CJK JP](https://github.com/notofonts/noto-cjk/tree/main/Sans) 字体。如果未安装默认调用本地默认字体。
+正文和标题主要使用 [思源宋体 Source Han Serif](https://github.com/adobe-fonts/source-han-serif)，代码块使用 [Noto Sans CJK JP](https://github.com/notofonts/noto-cjk)。未安装这些字体时，Typora 会使用系统后备字体。
 
 ## 中日混排
 
