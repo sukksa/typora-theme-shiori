@@ -1,6 +1,6 @@
 # 栞 · Shiori
 
-**简体中文** · [English](./README.en.md)　·　[v1.0.1](https://github.com/sukksa/typora-theme-shiori/releases/tag/v1.0.1)　·　[MIT](./LICENSE)
+**简体中文** · [English](./README.en.md)　·　[下载最新版](https://github.com/sukksa/typora-theme-shiori/releases/latest)　·　[MIT](./LICENSE)
 
 「栞」（しおり）在日语里是书签的意思。设计灵感来自日本文库本的随笔内页，为中日混排设计的 [Typora](https://typora.io/) 主题，提供亮色和暗色两版。
 
@@ -10,17 +10,13 @@
 
 ![Shiori 亮色版的中日混排、日文注音、列表与表格](./assets/preview-light.png)
 
-[查看亮色版代码预览](./assets/code-light.png)
-
 ### [Shiori Dark · 暗色版](./shiori-dark.css)
 
 ![Shiori Dark 暗色版的中日混排、日文注音、列表与表格](./assets/preview-dark.png)
 
-[查看暗色版代码预览](./assets/code-dark.png)
-
 ## 安装
 
-1. 下载并解压 [shiori-v1.0.1.zip](https://github.com/sukksa/typora-theme-shiori/releases/download/v1.0.1/shiori-v1.0.1.zip)。
+1. 打开 [Shiori 最新发布页](https://github.com/sukksa/typora-theme-shiori/releases/latest)，在 **Assets** 下下载文件名以 `shiori-v` 开头的 ZIP 安装包并解压。
 2. 在 Typora 中进入 **偏好设置 → 外观 → 打开主题文件夹**，将下载的 CSS 文件直接放进去，保留原文件名。
 3. 重启 Typora，在 **主题** 菜单中选择 **Shiori** 或 **Shiori Dark**。
 
