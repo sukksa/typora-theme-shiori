@@ -16,6 +16,7 @@
     --shiori-note: #665f55;
     --shiori-rule: #d5cdbf;
     --shiori-wash: #f1ede4;
+    --shiori-row-hover: rgba(153, 62, 48, .055);
     --shiori-mark: #f4d7bb;
 
     color-scheme: light;
@@ -97,7 +98,7 @@ html, body {
 
 #write :is(h1, h2, h3, h4, h5, h6) {
     margin: 1.65em 0 .55em;
-    line-height: 1.5;
+    line-height: 1.35;
     font-weight: 600;
     color: var(--shiori-ink);
     break-after: avoid;
@@ -106,19 +107,19 @@ html, body {
 #write h1 {
     margin: 2.4em 0 1.35em;
     padding-bottom: .72em;
-    font-size: 1.72em;
+    font-size: 1.8em;
     text-align: center;
     letter-spacing: .16em;
     background: linear-gradient(var(--primary-color), var(--primary-color))
                 center bottom / 1.65em 2px no-repeat;
 }
-#write h2 { font-size: 1.28em; letter-spacing: .06em; }
-#write h3 { font-size: 1.1em; letter-spacing: .04em; }
-#write h4 { font-size: 1em; }
-#write h5 { font-size: .95em; color: var(--primary-color); }
-#write h6 { font-size: .9em; color: var(--shiori-note); }
+#write h2 { font-size: 1.45em; letter-spacing: .06em; }
+#write h3 { font-size: 1.25em; letter-spacing: .04em; }
+#write h4 { font-size: 1.12em; }
+#write h5 { font-size: 1em; color: var(--primary-color); }
+#write h6 { font-size: .95em; color: var(--shiori-note); }
 #write > :first-child { margin-top: 0; }
-#write :is(strong, b) { font-weight: 600; color: var(--shiori-ink); }
+#write :is(strong, b) { font-weight: 700; color: var(--shiori-ink); }
 
 #write blockquote:not(.md-alert) {
     margin: 1em 0;
@@ -181,6 +182,7 @@ html, body {
 
 #write table {
     width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
     font-size: .93em;
     line-height: 1.7;
@@ -193,9 +195,28 @@ html, body {
     vertical-align: top;
     overflow-wrap: anywhere;
 }
-#write th { font-weight: 600; border-bottom: 1px solid var(--shiori-note); }
+#write th {
+    box-sizing: content-box;
+    min-width: 2.2em;
+    text-wrap: balance;
+    font-weight: 600;
+    border-bottom: 1px solid var(--shiori-note);
+}
+#write table:has(th:nth-child(5)) {
+    font-size: .85em;
+    line-height: 1.6;
+}
+#write table:has(th:nth-child(5)) :is(th, td) { padding-inline: .35em; }
+#write table:has(th:nth-child(5)) th { min-width: 3.2em; }
+@media screen {
+    #write figure:has(> table) { overflow-x: auto; }
+    #write figure > table:has(th:nth-child(5)) { min-width: 31em; }
+}
 #write th:not([align]):not([style*="text-align"]) { text-align: left; }
 #write tbody tr + tr { border-top: 1px solid var(--shiori-rule); }
+@media screen and (hover: hover) {
+    #write tbody > tr:hover > td { background-color: var(--shiori-row-hover); }
+}
 
 #write :is(code, kbd, tt, pre, .md-fences, .md-meta-block), .CodeMirror {
     font-family: var(--monospace);

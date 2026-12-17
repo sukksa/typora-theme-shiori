@@ -1,6 +1,6 @@
 # Shiori · 栞
 
-[简体中文](./README.md) · **English**　·　v1.0.0　·　[MIT](./LICENSE)
+[简体中文](./README.md) · **English**　·　[v1.0.1](https://github.com/sukksa/typora-theme-shiori/releases/tag/v1.0.1)　·　[MIT](./LICENSE)
 
 栞 (*shiori*) means “bookmark” in Japanese. Inspired by the page layouts of Japanese paperback essay collections, Shiori is a [Typora](https://typora.io/) theme for writing in Chinese and Japanese side by side. It comes in light and dark versions.
 
@@ -20,7 +20,7 @@
 
 ## Installation
 
-1. Download `shiori-v1.0.0.zip` from GitHub Releases and extract it.
+1. Download and extract [shiori-v1.0.1.zip](https://github.com/sukksa/typora-theme-shiori/releases/download/v1.0.1/shiori-v1.0.1.zip).
 2. In Typora, go to **Preferences → Appearance → Open Theme Folder**. Copy the CSS files directly into that folder, keeping their original names.
 3. Restart Typora and choose **Shiori** or **Shiori Dark** from the **Themes** menu.
 
